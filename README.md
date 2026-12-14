@@ -1,10 +1,10 @@
 # Rabia Tabbassam — Developer Portfolio
 
-A responsive, dark-themed personal portfolio built with semantic HTML, CSS, and vanilla JavaScript.
+A responsive professional portfolio for Rabia Tabbassam, a BS Mathematics student focused on Python development, data analytics, AI automation, software development, and computational problem-solving.
 
 ## Preview
 
-The website introduces Rabia Tabbassam, her education, growing technical toolkit, selected learning projects, and professional links.
+The website presents Rabia Tabbassam’s background, six categorized technical skill areas, selected Python and database projects, education, completed Hunarmand Punjab training, and professional links.
 
 ## Tech stack
 
