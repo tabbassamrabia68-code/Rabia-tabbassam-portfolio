@@ -16,6 +16,26 @@ siteNav?.querySelectorAll("a").forEach((link) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+// Add the verified DAX workshop certificate to the existing training section.
+const trainingGrid = document.querySelector(".training-grid");
+if (trainingGrid && !document.querySelector("#dax-certificate")) {
+  const certificate = document.createElement("article");
+  certificate.className = "training-card certificate-card reveal";
+  certificate.id = "dax-certificate";
+  certificate.innerHTML = `
+    <div class="training-card-top">
+      <span class="training-icon" aria-hidden="true">✦</span>
+      <span class="training-status">CERTIFICATE OF COMPLETION</span>
+    </div>
+    <h3>Beginning DAX Functions Workshop</h3>
+    <p class="training-provider">Pragmatic Works</p>
+    <p>Completed a workshop focused on Beginning DAX Functions, adding foundational exposure to DAX for data analysis and Power BI reporting.</p>
+    <div class="project-tags"><span>DAX</span><span>Power BI</span><span>Workshop</span></div>
+    <p class="certificate-date">Awarded: 05/07/2025</p>
+  `;
+  trainingGrid.append(certificate);
+}
+
 const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
