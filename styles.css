@@ -78,3 +78,31 @@
   .ambient,.orbit-a,.orbit-b { animation:none!important; }
   .core-card,.skill-card,.project-card,.training-card,.featured-project { transition:none!important; transform:none!important; }
 }
+
+
+/* Gentle motion below the “Explore my work” section */
+@keyframes project-dashboard-float {
+  0%,100% { transform:perspective(800px) rotateY(-8deg) rotateX(3deg) translateY(0); }
+  50% { transform:perspective(800px) rotateY(-8deg) rotateX(3deg) translateY(-7px); }
+}
+@keyframes project-chart-pulse {
+  0%,100% { opacity:.72; }
+  50% { opacity:1; }
+}
+.projects-section .reveal {
+  transition-delay:var(--reveal-delay,0ms);
+}
+.projects-section .dashboard-window {
+  animation:project-dashboard-float 7s ease-in-out infinite;
+}
+.projects-section .chart-bars i {
+  transform-origin:bottom;
+  animation:project-chart-pulse 3.2s ease-in-out infinite;
+}
+.projects-section .chart-bars i:nth-child(2n) { animation-delay:.35s; }
+.projects-section .chart-bars i:nth-child(3n) { animation-delay:.7s; }
+@media (prefers-reduced-motion:reduce) {
+  .projects-section .dashboard-window,
+  .projects-section .chart-bars i { animation:none!important; }
+  .projects-section .reveal { transition-delay:0ms!important; }
+}
