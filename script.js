@@ -73,3 +73,9 @@ if (finePointer.matches && !motionPreference.matches) {
     });
   });
 }
+
+
+// Give the work showcase a calm, sequential entrance as it enters the viewport.
+document.querySelectorAll(".projects-section .reveal").forEach((item, index) => {
+  item.style.setProperty("--reveal-delay", `${Math.min(index * 110, 550)}ms`);
+});
