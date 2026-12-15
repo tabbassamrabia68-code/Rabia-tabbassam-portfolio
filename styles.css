@@ -37,3 +37,44 @@
 .certificate-view-button:hover{background:rgba(100,226,224,.16);border-color:#64e2e0}
 .certificate-caption{font-size:10px!important;color:#9eacc2!important;min-height:0!important}
 @media(max-width:700px){.certificate-card{grid-column:1/-1!important}.certificate-preview{padding:5px}.certificate-view-button{width:100%}}
+
+
+/* Subtle 3D motion system — interactive on pointer devices, calm on touch */
+@keyframes portfolio-ambient-drift {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  50% { transform:translate3d(18px,-22px,0) scale(1.08); }
+}
+@keyframes portfolio-orbit-drift {
+  0% { transform:rotate(0deg) translateY(0); }
+  50% { transform:rotate(180deg) translateY(-8px); }
+  100% { transform:rotate(360deg) translateY(0); }
+}
+.ambient { animation:portfolio-ambient-drift 16s ease-in-out infinite; }
+.orbit-a { animation:portfolio-orbit-drift 28s linear infinite; }
+.orbit-b { animation:portfolio-orbit-drift 36s linear infinite reverse; }
+.core-card { transform-style:preserve-3d; transition:transform .35s ease,box-shadow .35s ease; }
+.core-card:hover { transform:perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-5px); box-shadow:0 28px 70px rgba(0,0,0,.28),0 0 35px rgba(100,226,224,.10); }
+.skill-card,.project-card,.training-card,.featured-project {
+  --tilt-x:0deg; --tilt-y:0deg;
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .22s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.skill-card:hover,.project-card:hover,.training-card:hover,.featured-project:hover {
+  border-color:rgba(100,226,224,.42);
+  box-shadow:0 22px 52px rgba(0,0,0,.24),0 0 28px rgba(100,226,224,.07);
+}
+.skill-card .skill-card-head,.project-card .project-icon,.training-card .training-icon,
+.featured-info,.training-card h3,.project-card h3 { transform:translateZ(18px); }
+@media (hover:hover) and (pointer:fine) {
+  .skill-card,.project-card,.training-card,.featured-project {
+    transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+  }
+  .skill-card:hover,.project-card:hover,.training-card:hover,.featured-project:hover {
+    transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ambient,.orbit-a,.orbit-b { animation:none!important; }
+  .core-card,.skill-card,.project-card,.training-card,.featured-project { transition:none!important; transform:none!important; }
+}
