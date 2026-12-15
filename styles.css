@@ -27,3 +27,13 @@
 .certificate-zoom{position:absolute;right:12px;bottom:12px;padding:9px 12px;border-radius:5px;background:rgba(8,13,27,.9);border:1px solid rgba(100,226,224,.35);color:#8ce8e3;font:9px var(--mono);letter-spacing:.08em}
 .certificate-caption{font-size:10px!important;color:#9eacc2!important;min-height:0!important}
 @media(max-width:700px){.certificate-card{grid-column:auto}.certificate-preview img{max-height:300px}}
+
+/* Certificate: show the complete landscape artwork without crop or hover zoom */
+.certificate-card{grid-column:1/-1!important}
+.certificate-preview{display:block;width:100%;margin:18px 0 12px;padding:clamp(8px,1.8vw,18px);overflow:visible;border:1px solid rgba(100,226,224,.28);border-radius:10px;background:#fff;line-height:0}
+.certificate-preview img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;transform:none!important;transition:none!important}
+.certificate-preview:hover img{transform:none!important}
+.certificate-view-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px;padding:12px 18px;border:1px solid rgba(100,226,224,.5);border-radius:7px;background:rgba(100,226,224,.08);color:#8ce8e3!important;font:600 10px var(--mono);letter-spacing:.1em;text-decoration:none;transition:background .2s ease,border-color .2s ease}
+.certificate-view-button:hover{background:rgba(100,226,224,.16);border-color:#64e2e0}
+.certificate-caption{font-size:10px!important;color:#9eacc2!important;min-height:0!important}
+@media(max-width:700px){.certificate-card{grid-column:1/-1!important}.certificate-preview{padding:5px}.certificate-view-button{width:100%}}
