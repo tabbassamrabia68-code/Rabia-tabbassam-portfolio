@@ -50,3 +50,26 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 } else {
   revealItems.forEach((item) => item.classList.add("visible"));
 }
+
+
+// Lightweight pointer-driven 3D card tilt. Disabled for touch and reduced-motion users.
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+if (finePointer.matches && !motionPreference.matches) {
+  const tiltCards = document.querySelectorAll(".skill-card, .project-card, .training-card, .featured-project");
+  tiltCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const rotateY = (x - 0.5) * 7;
+      const rotateX = (0.5 - y) * 7;
+      card.style.setProperty("--tilt-x", rotateX.toFixed(2) + "deg");
+      card.style.setProperty("--tilt-y", rotateY.toFixed(2) + "deg");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+}
